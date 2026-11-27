@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ExperienceLevel {
+  Beginner
+  Intermediate
+  Advanced
+}
+
+enum ProjectStatus {
+  Open
+  InProgress @map("In Progress")
+  Completed
+}
+
+enum RequestStatus {
+  Pending
+  Accepted
+  Rejected
+}
+
+model User {
+  id                 String          @id @default(uuid())
+  fullName           String
+  email              String          @unique
+  passwordHash       String
+  role               Role            @default(USER)
+  isActive           Boolean         @default(true)
+  avatar             String?
+  phone              String?
+  githubUrl          String?
+  linkedinUrl        String?
+  university         String          @default("")
+  major              String          @default("")
+  about              String          @default("")
+  skills             String[]        @default([])
+  interests          String[]        @default([])
+  experience         ExperienceLevel @default(Beginner)
+  profileCompleted   Boolean         @default(false)
+  resetCode          String?
+  resetCodeExpiresAt DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  ownedProjects Project[]       @relation("ProjectOwner")
+  memberships   ProjectMember[]
+  requests      TeamRequest[]
+
+  @@index([role, isActive])
+}
+
+model Project {
+  id              String          @id @default(uuid())
+  title           String
+  description     String
+  goal            String
+  category        String
+  ownerId         String
+  requiredSkills  String[]        @default([])
+  teamSize        Int
+  status          ProjectStatus   @default(Open)
+  experienceLevel ExperienceLevel
+  deadline        String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  owner    User            @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members  ProjectMember[]
+  requests TeamRequest[]
+
+  @@index([ownerId])
+  @@index([status, category])
+}
+
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String
+  userId    String
+  joinedAt  DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([userId])
+}
+
+model TeamRequest {
+  id           String        @id @default(uuid())
+  projectId    String
+  userId       String
+  whyJoin      String
+  contribution String
+  status       RequestStatus @default(Pending)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([projectId, status])
+  @@index([userId])
+}

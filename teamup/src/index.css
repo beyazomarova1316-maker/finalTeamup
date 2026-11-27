@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Plum Blossom Dark Mode */
+html.dark body,
+html.dark [class~="bg-[#FFF5FA]"] {
+  background-color: #160B18 !important;
+  color: #FFF5FA;
+}
+
+html.dark [class~="bg-white"] {
+  background-color: #241227 !important;
+}
+
+html.dark [class~="text-[#301934]"]:not([class~="bg-[#D9A6C3]"]) {
+  color: #FFF5FA !important;
+}
+
+html.dark [class~="text-[#78436B]"] {
+  color: #D9A6C3 !important;
+}
+
+html.dark [class~="text-slate-600"],
+html.dark [class~="text-slate-700"] {
+  color: #E2D4E6 !important;
+}
+
+html.dark [class~="text-slate-500"],
+html.dark [class~="text-slate-400"] {
+  color: #B99EC0 !important;
+}
+
+html.dark [class~="border-slate-100"],
+html.dark [class~="border-slate-200"] {
+  border-color: rgba(217, 166, 195, 0.2) !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  background-color: #2D1731 !important;
+  color: #FFF5FA !important;
+}
