@@ -18,8 +18,8 @@ import { useAppDispatch, useAppSelector } from '../store/store';
 import { clearAuth, toggleLanguage, toggleTheme } from '../store/teamupSlice';
 import { apiSlice, useGetReceivedRequestsQuery } from '../store/apiSlice';
 import { useTranslation } from '../hooks/useTranslation';
-import { getInitials } from '../utils/helpers';
 import Logo from './Logo';
+import Avatar from './Avatar';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -182,9 +182,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
           {currentUser && (
             <div className="flex items-center gap-3 px-2 pt-1">
-              <div className="w-9 h-9 rounded-xl bg-[#78436B] text-[#FFF5FA] flex items-center justify-center text-xs font-bold shrink-0">
-                {getInitials(currentUser.fullName)}
-              </div>
+              <Avatar
+                src={currentUser.avatar}
+                name={currentUser.fullName}
+                size="xs"
+                variant="sidebar"
+              />
               <div className="overflow-hidden">
                 <p className="text-sm font-semibold truncate">{currentUser.fullName}</p>
                 <p className="text-xs text-[#D9A6C3]/80 truncate">{currentUser.email}</p>

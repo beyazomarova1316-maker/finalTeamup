@@ -12,6 +12,7 @@ import {
   Phone,
   Mail,
   Lock,
+  Globe,
 } from 'lucide-react';
 import { useAppSelector } from '../store/store';
 import { useGetProjectsQuery, useGetUsersQuery } from '../store/apiSlice';
@@ -21,10 +22,11 @@ import { useTranslation } from '../hooks/useTranslation';
 import UserCard from '../components/UserCard';
 import SkillTag from '../components/SkillTag';
 import Modal from '../components/Modal';
-import { formatExternalUrl, getInitials } from '../utils/helpers';
+import Avatar from '../components/Avatar';
+import { formatExternalUrl } from '../utils/helpers';
 
 export default function FindTeammates() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const currentUser = useAppSelector((state) => state.teamup.user);
 
   const [search, setSearch] = useState('');
@@ -202,9 +204,7 @@ export default function FindTeammates() {
         {selectedUser && (
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#301934] text-[#D9A6C3] font-bold text-lg flex items-center justify-center">
-                {getInitials(selectedUser.fullName)}
-              </div>
+              <Avatar src={selectedUser.avatar} name={selectedUser.fullName} size="lg" />
               <div>
                 <h3 className="text-lg font-bold text-[#301934]">{selectedUser.fullName}</h3>
                 <p className="text-sm text-[#78436B]">{selectedUser.major || t('noMajor')}</p>
@@ -221,21 +221,34 @@ export default function FindTeammates() {
               {selectedUser.about || t('noAbout')}
             </p>
 
-            {/* GitHub Layihələrinə Baxış (Hər kəsə açıqdır) */}
-            <div>
+            {/* GitHub və LinkedIn Layihə/Təcrübə Linkləri (Hər kəsə açıqdır) */}
+            <div className="flex flex-wrap gap-2">
               {selectedUser.githubUrl ? (
                 <a
                   href={formatExternalUrl(selectedUser.githubUrl)}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-sm bg-[#301934] hover:bg-[#78436B] text-white border-none rounded-xl w-full"
+                  className="btn btn-sm bg-[#301934] hover:bg-[#78436B] text-white border-none rounded-xl flex-1"
                 >
                   <FolderGit2 className="w-4 h-4" />
                   {t('viewGithub')}
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               ) : (
-                <p className="text-xs text-slate-400 italic">{t('noGithubAdded')}</p>
+                <p className="text-xs text-slate-400 italic w-full">{t('noGithubAdded')}</p>
+              )}
+
+              {selectedUser.linkedinUrl && (
+                <a
+                  href={formatExternalUrl(selectedUser.linkedinUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm btn-outline border-[#D9A6C3] text-[#301934] hover:bg-[#FFF5FA] rounded-xl flex-1"
+                >
+                  <Globe className="w-4 h-4 text-[#78436B]" />
+                  {lang === 'az' ? 'LinkedIn Profili' : 'LinkedIn Profile'}
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               )}
             </div>
 

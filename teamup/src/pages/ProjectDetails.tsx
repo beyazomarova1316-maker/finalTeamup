@@ -14,6 +14,7 @@ import {
   ExternalLink,
   Phone,
   Mail,
+  Globe,
 } from 'lucide-react';
 import { useAppSelector } from '../store/store';
 import {
@@ -29,14 +30,14 @@ import {
   formatDate,
   formatExternalUrl,
   getApiErrorMessage,
-  getInitials,
 } from '../utils/helpers';
 import { useTranslation } from '../hooks/useTranslation';
 import SkillTag from '../components/SkillTag';
 import Modal from '../components/Modal';
+import Avatar from '../components/Avatar';
 
 export default function ProjectDetails() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -230,9 +231,7 @@ export default function ProjectDetails() {
                   className="p-3.5 rounded-2xl border border-[#D9A6C3]/40 space-y-2"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#301934] text-[#D9A6C3] font-bold text-xs flex items-center justify-center shrink-0">
-                      {getInitials(member.fullName)}
-                    </div>
+                    <Avatar src={member.avatar} name={member.fullName} size="sm" />
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-[#301934] truncate">
                         {member.fullName}{' '}
@@ -246,8 +245,8 @@ export default function ProjectDetails() {
                     </div>
                   </div>
 
-                  {/* GitHub linki və komanda üzvləri üçün telefon/email */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                  {/* GitHub, LinkedIn və komanda üzvləri üçün telefon */}
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
                     {member.githubUrl && (
                       <a
                         href={formatExternalUrl(member.githubUrl)}
@@ -257,6 +256,18 @@ export default function ProjectDetails() {
                       >
                         <FolderGit2 className="w-3.5 h-3.5" />
                         GitHub
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    {member.linkedinUrl && (
+                      <a
+                        href={formatExternalUrl(member.linkedinUrl)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[#301934] hover:underline font-medium"
+                      >
+                        <Globe className="w-3.5 h-3.5 text-[#78436B]" />
+                        LinkedIn
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
@@ -284,27 +295,39 @@ export default function ProjectDetails() {
             {owner && (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#301934] text-[#D9A6C3] font-bold flex items-center justify-center">
-                    {getInitials(owner.fullName)}
-                  </div>
+                  <Avatar src={owner.avatar} name={owner.fullName} size="md" />
                   <div>
                     <p className="font-bold text-[#301934]">{owner.fullName}</p>
                     <p className="text-xs text-slate-500">{owner.university || '-'}</p>
                   </div>
                 </div>
 
-                {owner.githubUrl && (
-                  <a
-                    href={formatExternalUrl(owner.githubUrl)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-xs bg-[#301934] hover:bg-[#78436B] text-white border-none rounded-lg w-full"
-                  >
-                    <FolderGit2 className="w-3.5 h-3.5" />
-                    {t('viewGithub')}
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
+                <div className="flex flex-col gap-2">
+                  {owner.githubUrl && (
+                    <a
+                      href={formatExternalUrl(owner.githubUrl)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-xs bg-[#301934] hover:bg-[#78436B] text-white border-none rounded-lg w-full"
+                    >
+                      <FolderGit2 className="w-3.5 h-3.5" />
+                      {t('viewGithub')}
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  {owner.linkedinUrl && (
+                    <a
+                      href={formatExternalUrl(owner.linkedinUrl)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-xs btn-outline border-[#D9A6C3] text-[#301934] hover:bg-[#FFF5FA] rounded-lg w-full"
+                    >
+                      <Globe className="w-3.5 h-3.5 text-[#78436B]" />
+                      {lang === 'az' ? 'LinkedIn Profili' : 'LinkedIn Profile'}
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
 
                 {isMember && !isOwner && (owner.phone || owner.email) && (
                   <div className="p-2.5 rounded-xl bg-[#FFF5FA] border border-[#D9A6C3]/40 text-xs space-y-1">

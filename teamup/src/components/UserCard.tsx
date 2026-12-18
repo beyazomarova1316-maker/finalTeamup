@@ -1,8 +1,8 @@
 import { GraduationCap, UserPlus, Eye } from 'lucide-react';
 import type { User } from '../types';
-import { getInitials } from '../utils/helpers';
 import { useTranslation } from '../hooks/useTranslation';
 import SkillTag from './SkillTag';
+import Avatar from './Avatar';
 
 interface UserCardProps {
   user: User;
@@ -24,9 +24,7 @@ export default function UserCard({
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-[#301934] text-[#D9A6C3] font-bold flex items-center justify-center shrink-0">
-              {getInitials(user.fullName)}
-            </div>
+            <Avatar src={user.avatar} name={user.fullName} size="md" />
             <div>
               <h3 className="font-bold text-[#301934]">{user.fullName}</h3>
               <p className="text-xs text-[#78436B]">{user.major || t('noMajor')}</p>

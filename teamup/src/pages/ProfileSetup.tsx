@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { SyntheticEvent } from 'react';
+import type { ChangeEvent, SyntheticEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -11,22 +11,26 @@ import {
   Phone,
   FolderGit2,
   Globe,
+  Camera,
+  Trash2,
 } from 'lucide-react';
 import { useAppSelector } from '../store/store';
 import { useUpdateProfileMutation } from '../store/apiSlice';
 import { INTEREST_OPTIONS, SKILL_CATEGORIES } from '../constants/options';
 import type { ExperienceLevel } from '../types';
 import { useTranslation } from '../hooks/useTranslation';
-import { getApiErrorMessage } from '../utils/helpers';
+import { compressAvatarImage, getApiErrorMessage } from '../utils/helpers';
 import SkillTag from '../components/SkillTag';
+import Avatar from '../components/Avatar';
 
 export default function ProfileSetup() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const navigate = useNavigate();
   const currentUser = useAppSelector((state) => state.teamup.user);
   const [updateProfile, { isLoading }] = useUpdateProfileMutation();
 
   const [fullName, setFullName] = useState(currentUser?.fullName ?? '');
+  const [avatar, setAvatar] = useState(currentUser?.avatar ?? '');
   const [university, setUniversity] = useState(currentUser?.university ?? '');
   const [major, setMajor] = useState(currentUser?.major ?? '');
   const [phone, setPhone] = useState(currentUser?.phone ?? '');
@@ -39,6 +43,18 @@ export default function ProfileSetup() {
     currentUser?.experience ?? 'Beginner'
   );
   const [error, setError] = useState('');
+
+  const handlePhotoChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError('');
+    try {
+      const compressed = await compressAvatarImage(file);
+      setAvatar(compressed);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Şəkil yüklənmədi.');
+    }
+  };
 
   const toggleItem = (list: string[], setList: (v: string[]) => void, item: string) => {
     setList(list.includes(item) ? list.filter((i) => i !== item) : [...list, item]);
@@ -61,6 +77,7 @@ export default function ProfileSetup() {
     try {
       await updateProfile({
         fullName: fullName.trim(),
+        avatar: avatar || '',
         university: university.trim(),
         major: major.trim(),
         phone: phone.trim(),
@@ -104,6 +121,39 @@ export default function ProfileSetup() {
               <GraduationCap className="w-5 h-5 text-[#78436B]" />
               {t('setupSec1')}
             </h2>
+
+            {/* Profil Şəkli */}
+            <div className="flex flex-wrap items-center gap-4 p-4 rounded-2xl bg-[#FFF5FA] border border-[#D9A6C3]/40">
+              <Avatar src={avatar} name={fullName || 'User'} size="xl" />
+              <div className="space-y-2">
+                <p className="text-sm font-semibold text-[#301934]">
+                  {lang === 'az' ? 'Profil şəkli (İstəyə bağlı)' : 'Profile photo (Optional)'}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <label className="btn btn-xs bg-[#78436B] hover:bg-[#5E3354] text-white border-none rounded-lg cursor-pointer">
+                    <Camera className="w-3.5 h-3.5" />
+                    {lang === 'az' ? 'Şəkil seç' : 'Choose photo'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => void handlePhotoChange(e)}
+                      className="hidden"
+                    />
+                  </label>
+                  {avatar && (
+                    <button
+                      type="button"
+                      onClick={() => setAvatar('')}
+                      className="btn btn-xs btn-outline border-rose-300 text-rose-600 rounded-lg"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      {lang === 'az' ? 'Şəkli sil' : 'Remove'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-[#301934] mb-1">

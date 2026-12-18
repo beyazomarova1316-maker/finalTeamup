@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { SyntheticEvent } from 'react';
+import type { ChangeEvent, SyntheticEvent } from 'react';
 import {
   Edit3,
   Save,
@@ -12,6 +12,8 @@ import {
   ExternalLink,
   Globe,
   AlertCircle,
+  Camera,
+  Trash2,
 } from 'lucide-react';
 import { useAppSelector } from '../store/store';
 import {
@@ -21,16 +23,17 @@ import {
 import { INTEREST_OPTIONS, SKILL_CATEGORIES } from '../constants/options';
 import type { ExperienceLevel } from '../types';
 import {
+  compressAvatarImage,
   formatExternalUrl,
   getApiErrorMessage,
-  getInitials,
 } from '../utils/helpers';
 import { useTranslation } from '../hooks/useTranslation';
 import SkillTag from '../components/SkillTag';
 import ProjectCard from '../components/ProjectCard';
+import Avatar from '../components/Avatar';
 
 export default function Profile() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const currentUser = useAppSelector((state) => state.teamup.user);
   const { data: projectsData } = useGetProjectsQuery();
   const [updateProfile, { isLoading: isSaving }] = useUpdateProfileMutation();
@@ -40,6 +43,7 @@ export default function Profile() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const [fullName, setFullName] = useState(currentUser?.fullName ?? '');
+  const [avatar, setAvatar] = useState(currentUser?.avatar ?? '');
   const [university, setUniversity] = useState(currentUser?.university ?? '');
   const [major, setMajor] = useState(currentUser?.major ?? '');
   const [phone, setPhone] = useState(currentUser?.phone ?? '');
@@ -57,6 +61,7 @@ export default function Profile() {
   const handleToggleEdit = () => {
     if (!isEditing) {
       setFullName(currentUser.fullName ?? '');
+      setAvatar(currentUser.avatar ?? '');
       setUniversity(currentUser.university ?? '');
       setMajor(currentUser.major ?? '');
       setPhone(currentUser.phone ?? '');
@@ -68,6 +73,18 @@ export default function Profile() {
       setExperience(currentUser.experience ?? 'Beginner');
     }
     setIsEditing(!isEditing);
+  };
+
+  const handlePhotoChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg('');
+    try {
+      const compressed = await compressAvatarImage(file);
+      setAvatar(compressed);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Şəkil yüklənmədi.');
+    }
   };
 
   const projects = projectsData?.projects ?? [];
@@ -84,6 +101,7 @@ export default function Profile() {
     try {
       await updateProfile({
         fullName: fullName.trim() || currentUser.fullName,
+        avatar: avatar || '',
         university: university.trim(),
         major: major.trim(),
         phone: phone.trim(),
@@ -122,9 +140,11 @@ export default function Profile() {
       <div className="bg-white rounded-3xl border border-[#D9A6C3]/40 p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#301934] text-[#D9A6C3] font-extrabold text-xl flex items-center justify-center">
-              {getInitials(currentUser.fullName)}
-            </div>
+            <Avatar
+              src={isEditing ? avatar : currentUser.avatar}
+              name={currentUser.fullName}
+              size="xl"
+            />
             <div>
               <h1 className="text-2xl font-extrabold text-[#301934]">{currentUser.fullName}</h1>
               <p className="text-sm text-[#78436B]">{currentUser.email}</p>
@@ -220,6 +240,29 @@ export default function Profile() {
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-5">
+            <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-2xl bg-[#FFF5FA] border border-[#D9A6C3]/40">
+              <label className="btn btn-xs bg-[#78436B] hover:bg-[#5E3354] text-white border-none rounded-lg cursor-pointer">
+                <Camera className="w-3.5 h-3.5" />
+                {lang === 'az' ? 'Profil şəkli yüklə' : 'Upload photo'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => void handlePhotoChange(e)}
+                  className="hidden"
+                />
+              </label>
+              {avatar && (
+                <button
+                  type="button"
+                  onClick={() => setAvatar('')}
+                  className="btn btn-xs btn-outline border-rose-300 text-rose-600 rounded-lg"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  {lang === 'az' ? 'Şəkli sil' : 'Remove photo'}
+                </button>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-[#301934] mb-1">

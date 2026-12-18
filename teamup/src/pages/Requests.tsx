@@ -12,6 +12,7 @@ import {
   Phone,
   Mail,
   AlertCircle,
+  Globe,
 } from 'lucide-react';
 import {
   useCancelRequestMutation,
@@ -24,11 +25,11 @@ import {
   formatDate,
   formatExternalUrl,
   getApiErrorMessage,
-  getInitials,
 } from '../utils/helpers';
 import { useTranslation } from '../hooks/useTranslation';
 import Modal from '../components/Modal';
 import SkillTag from '../components/SkillTag';
+import Avatar from '../components/Avatar';
 
 export default function Requests() {
   const { t } = useTranslation();
@@ -128,9 +129,7 @@ export default function Requests() {
                 >
                   <div className="space-y-3 flex-1">
                     <div className="flex flex-wrap items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#301934] text-[#D9A6C3] font-bold text-xs flex items-center justify-center">
-                        {getInitials(applicant.fullName)}
-                      </div>
+                      <Avatar src={applicant.avatar} name={applicant.fullName} size="sm" />
                       <div>
                         <p className="font-bold text-[#301934]">{applicant.fullName}</p>
                         <p className="text-xs text-[#78436B]">
@@ -159,6 +158,19 @@ export default function Requests() {
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
+
+                      {applicant.linkedinUrl && (
+                        <a
+                          href={formatExternalUrl(applicant.linkedinUrl)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-xs btn-outline border-[#D9A6C3] text-[#301934] hover:bg-[#FFF5FA] rounded-lg"
+                        >
+                          <Globe className="w-3.5 h-3.5 text-[#78436B]" />
+                          LinkedIn
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -176,7 +188,6 @@ export default function Requests() {
                       </p>
                     </div>
 
-                    {/* Qəbul edildikdən sonra əlaqə məlumatı açılır */}
                     {req.status === 'Accepted' && (applicant.phone || applicant.email) && (
                       <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center gap-4 text-xs text-emerald-800">
                         <span className="font-bold">{t('contactInfo')}:</span>
@@ -303,7 +314,6 @@ export default function Requests() {
                     </div>
                   </div>
 
-                  {/* Qəbul olunduqda layihə sahibinin əlaqə məlumatı görünür */}
                   {req.status === 'Accepted' && owner && (owner.phone || owner.email) && (
                     <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center gap-4 text-xs text-emerald-800">
                       <span className="font-bold">{t('ownerContactLabel')}</span>
@@ -341,22 +351,39 @@ export default function Requests() {
       >
         {viewApplicant && (
           <div className="space-y-4 text-sm">
-            <p className="text-[#78436B] font-medium">
-              {viewApplicant.university} • {viewApplicant.major} ({viewApplicant.experience})
-            </p>
+            <div className="flex items-center gap-3">
+              <Avatar src={viewApplicant.avatar} name={viewApplicant.fullName} size="md" />
+              <p className="text-[#78436B] font-medium">
+                {viewApplicant.university} • {viewApplicant.major} ({viewApplicant.experience})
+              </p>
+            </div>
             <p className="text-slate-600">{viewApplicant.about}</p>
-            {viewApplicant.githubUrl && (
-              <a
-                href={formatExternalUrl(viewApplicant.githubUrl)}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-sm bg-[#301934] hover:bg-[#78436B] text-white border-none rounded-xl w-full"
-              >
-                <FolderGit2 className="w-4 h-4" />
-                {t('viewGithub')}
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {viewApplicant.githubUrl && (
+                <a
+                  href={formatExternalUrl(viewApplicant.githubUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm bg-[#301934] hover:bg-[#78436B] text-white border-none rounded-xl flex-1"
+                >
+                  <FolderGit2 className="w-4 h-4" />
+                  {t('viewGithub')}
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {viewApplicant.linkedinUrl && (
+                <a
+                  href={formatExternalUrl(viewApplicant.linkedinUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm btn-outline border-[#D9A6C3] text-[#301934] hover:bg-[#FFF5FA] rounded-xl flex-1"
+                >
+                  <Globe className="w-4 h-4 text-[#78436B]" />
+                  LinkedIn
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
             <div className="flex flex-wrap gap-1.5 pt-2">
               {viewApplicant.skills.map((s) => (
                 <SkillTag key={s} skill={s} />
