@@ -88,8 +88,8 @@ const az = {
   password: 'Şifrə',
   forgotLink: 'Şifrəni unutdun?',
   loginBtn: 'Daxil ol',
-  quickDemo: 'Sürətli test üçün hazır hesablar:',
-  demoUser: 'İstifadəçi (Beyaz)',
+  quickDemo: 'Sürətli giriş hesabları:',
+  demoUser: 'İstifadəçi',
   demoAdmin: 'Admin Hesabı',
   noAccount: 'Hesabın yoxdur?',
   registerLink: 'Qeydiyyatdan keç',
@@ -146,7 +146,7 @@ const az = {
   errSetupSkill: 'Ən azı 1 bacarıq seçin.',
 
   // Dashboard
-  dashWelcome: 'Xoş gəldin,',
+  dashWelcome: 'Salam,',
   dashHeadline: 'Xəyalındakı komandanı bu gün qur',
   dashSub: 'Bacarıqlarına uyğun yeni layihələri kəşf et və ya öz ideyanı paylaşaraq komanda yoldaşları tap.',
   createProjBtn: 'Layihə Yarat',
@@ -310,12 +310,14 @@ const az = {
   thMembers: 'Üzvlər',
   thDelete: 'Sil',
   deleteBtn: 'Sil',
+
   phoneLabel: 'Telefon / WhatsApp',
   githubLabel: 'GitHub Profil Linki',
   linkedinLabel: 'LinkedIn / Portfolio Linki (İstəyə bağlı)',
   viewGithub: 'GitHub Layihələrinə Bax',
   contactInfo: 'Əlaqə Məlumatları',
-  contactLockedNote: 'Telefon nömrəsi yalnız müraciət qəbul edildikdən sonra (komanda yoldaşlarına) görünür.',
+  contactLockedNote:
+    'Telefon nömrəsi yalnız müraciət qəbul edildikdən sonra (komanda yoldaşlarına) görünür.',
   noGithubAdded: 'GitHub linki əlavə edilməyib',
   ownerContactLabel: 'Layihə sahibinin əlaqə məlumatı:',
 
@@ -327,7 +329,7 @@ const az = {
 
 export type TranslationKey = keyof typeof az;
 
-const  en : Record<TranslationKey, string> = {
+const en: Record<TranslationKey, string> = {
   navHome: 'Home',
   navAbout: 'About',
   navHowItWorks: 'How It Works',
@@ -413,8 +415,8 @@ const  en : Record<TranslationKey, string> = {
   password: 'Password',
   forgotLink: 'Forgot password?',
   loginBtn: 'Sign In',
-  quickDemo: 'Quick demo accounts for testing:',
-  demoUser: 'User (Beyaz)',
+  quickDemo: 'Quick sign-in accounts:',
+  demoUser: 'User',
   demoAdmin: 'Admin Account',
   noAccount: 'Don’t have an account?',
   registerLink: 'Sign up',
@@ -469,7 +471,7 @@ const  en : Record<TranslationKey, string> = {
   errSetupInfo: 'Please fill in Full Name, University, and Major.',
   errSetupSkill: 'Please select at least 1 skill.',
 
-  dashWelcome: 'Welcome back,',
+  dashWelcome: 'Hello,',
   dashHeadline: 'Build your dream team today',
   dashSub: 'Discover projects tailored to your skills or share your idea to find teammates.',
   createProjBtn: 'Create Project',
@@ -626,14 +628,17 @@ const  en : Record<TranslationKey, string> = {
   thMembers: 'Members',
   thDelete: 'Delete',
   deleteBtn: 'Delete',
+
   phoneLabel: 'Phone / WhatsApp',
   githubLabel: 'GitHub Profile URL',
   linkedinLabel: 'LinkedIn / Portfolio URL (Optional)',
   viewGithub: 'View GitHub Projects',
   contactInfo: 'Contact Information',
-  contactLockedNote: 'Phone number is only visible to teammates after an application is accepted.',
+  contactLockedNote:
+    'Phone number is only visible to teammates after an application is accepted.',
   noGithubAdded: 'No GitHub link added',
   ownerContactLabel: 'Project owner contact:',
+
   notFoundTitle: 'Page Not Found',
   notFoundDesc: 'The page you are looking for does not exist or the URL is incorrect.',
   backHomeBtn: 'Back to Home',

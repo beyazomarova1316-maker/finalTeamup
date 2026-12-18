@@ -101,7 +101,7 @@ export default function Register() {
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Beyaz Omarova"
+                placeholder={t('fullName')}
                 className="input input-bordered w-full pl-10 rounded-xl bg-[#FFF5FA] focus:bg-white"
               />
             </div>
