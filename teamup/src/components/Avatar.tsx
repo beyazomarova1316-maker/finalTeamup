@@ -14,11 +14,11 @@ export default function Avatar({
   variant = 'dark',
 }: AvatarProps) {
   const sizeClasses: Record<NonNullable<AvatarProps['size']>, string> = {
-    xs: 'w-9 h-9 rounded-xl',
-    sm: 'w-10 h-10 rounded-xl',
-    md: 'w-12 h-12 rounded-xl',
-    lg: 'w-14 h-14 rounded-2xl',
-    xl: 'w-20 h-20 rounded-2xl',
+    xs: 'w-9 h-9 rounded-full',
+    sm: 'w-10 h-10 rounded-full',
+    md: 'w-12 h-12 rounded-full',
+    lg: 'w-14 h-14 rounded-full',
+    xl: 'w-20 h-20 rounded-full',
   };
 
   const iconSizes: Record<NonNullable<AvatarProps['size']>, string> = {
